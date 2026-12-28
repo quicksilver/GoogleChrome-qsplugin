@@ -15,7 +15,10 @@
  Validates that the path from the file system object source is a bookmarks file
  */
 - (BOOL)validParserForPath:(NSString *)path {
-    return [[path lastPathComponent] isEqualToString:@"Bookmarks"];
+    // AccountBookmarks holds bookmarks stored in the Google Account
+    // (signed in without full Sync); it uses the same format as Bookmarks.
+    NSString *name = [path lastPathComponent];
+    return [name isEqualToString:@"Bookmarks"] || [name isEqualToString:@"AccountBookmarks"];
 }
 
 
@@ -34,6 +37,10 @@
     NSMutableArray *array = [NSMutableArray arrayWithCapacity:1];
     
     NSData *jsonData = [NSData dataWithContentsOfFile:[path stringByStandardizingPath]];
+    if (!jsonData) {
+        // AccountBookmarks only exists when Chrome stores bookmarks in the account
+        return array;
+    }
 	NSError *error = nil;
 	NSDictionary *bookmarks = [NSJSONSerialization JSONObjectWithData:jsonData options:0 error:&error];
 	if (!bookmarks) {

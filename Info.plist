@@ -164,6 +164,33 @@
 				</dict>
 				<dict>
 					<key>ID</key>
+					<string>QSPresetGoogleChromeAccountBookmarks</string>
+					<key>icon</key>
+					<string>ChromeIcon</string>
+					<key>name</key>
+					<string>Chrome Account Bookmarks</string>
+					<key>settings</key>
+					<dict>
+						<key>fileContents</key>
+						<string>Chrome Bookmarks</string>
+						<key>parser</key>
+						<string>QSGoogleChromeBookmarksParser</string>
+						<key>path</key>
+						<string>~/Library/Application Support/Google/Chrome/Default/AccountBookmarks</string>
+						<key>scanContents</key>
+						<integer>1</integer>
+						<key>skipItem</key>
+						<integer>1</integer>
+						<key>watchTarget</key>
+						<true/>
+						<key>sourceBundle</key>
+						<string>com.google.Chrome</string>
+					</dict>
+					<key>source</key>
+					<string>QSFileSystemObjectSource</string>
+				</dict>
+				<dict>
+					<key>ID</key>
 					<string>QSPresetGoogleChromeHistory</string>
 					<key>icon</key>
 					<string>ChromeIcon</string>
@@ -254,6 +281,33 @@
 						<string>QSGoogleChromeBookmarksParser</string>
 						<key>path</key>
 						<string>~/Library/Application Support/Google/Chrome Canary/Default/Bookmarks</string>
+						<key>scanContents</key>
+						<integer>1</integer>
+						<key>skipItem</key>
+						<integer>1</integer>
+						<key>watchTarget</key>
+						<true/>
+						<key>sourceBundle</key>
+						<string>com.google.Chrome.canary</string>
+					</dict>
+					<key>source</key>
+					<string>QSFileSystemObjectSource</string>
+				</dict>
+				<dict>
+					<key>ID</key>
+					<string>QSPresetGoogleChromeCanaryAccountBookmarks</string>
+					<key>icon</key>
+					<string>ChromeCanaryIcon</string>
+					<key>name</key>
+					<string>Chrome Canary Account Bookmarks</string>
+					<key>settings</key>
+					<dict>
+						<key>fileContents</key>
+						<string>Chrome Bookmarks</string>
+						<key>parser</key>
+						<string>QSGoogleChromeBookmarksParser</string>
+						<key>path</key>
+						<string>~/Library/Application Support/Google/Chrome Canary/Default/AccountBookmarks</string>
 						<key>scanContents</key>
 						<integer>1</integer>
 						<key>skipItem</key>
