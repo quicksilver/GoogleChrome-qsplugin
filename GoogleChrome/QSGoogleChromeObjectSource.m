@@ -51,10 +51,12 @@
         // Search engines
         [children addObject:[self createSearchEnginesObject]];
 
-        // The root bookmark folders
-        NSString *bookmarksFile = [NSString stringWithFormat:@"%@/Bookmarks", [self getProfileDirectory]];
+        // The root bookmark folders, both local and stored in the Google Account
         QSGoogleChromeBookmarksParser *bookmarksParser = [[[QSGoogleChromeBookmarksParser alloc] init] autorelease];
-        [children addObjectsFromArray:[bookmarksParser loadBookmarksFrom:bookmarksFile deep:NO withBundle:[self getBundle]]];
+        for (NSString *fileName in @[@"Bookmarks", @"AccountBookmarks"]) {
+            NSString *bookmarksFile = [NSString stringWithFormat:@"%@/%@", [self getProfileDirectory], fileName];
+            [children addObjectsFromArray:[bookmarksParser loadBookmarksFrom:bookmarksFile deep:NO withBundle:[self getBundle]]];
+        }
         
         // History
         QSObject *history = [QSObject objectWithName:@"History"];
